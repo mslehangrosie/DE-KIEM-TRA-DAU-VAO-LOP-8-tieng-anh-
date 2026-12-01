@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài Kiểm Tra Đầu Vào Tiếng Anh - Ms Lê Hằng English</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #8854C0;
+    --secondary: #FDCB6E;
+    --accent: #00C9A7;
+    --correct: #00D26A;
+    --correct-dark: #00a854;
+    --wrong: #FF4757;
+    --wrong-dark: #d63031;
+    --card-bg: rgba(255, 255, 255, 0.96);
+    --text-main: #2d3436;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Nunito', 'Quicksand', sans-serif;
+    color: var(--text-main);
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #ff9a9e, #fecfef, #8854C0, #00C9A7, #FDCB6E, #a18cd1);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    position: relative;
+    overflow-x: hidden;
+    padding: 20px 15px 60px;
+  }
+
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Floating SVG Pattern Layer */
+  .floating-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .float-item {
+    position: absolute;
+    opacity: 0.45;
+    animation: floatUpDown 8s ease-in-out infinite;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+  }
+
+  @keyframes floatUpDown {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    50% { transform: translateY(-25px) rotate(12deg) scale(1.08); }
+  }
+
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Header & Promo */
+  .header-card {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 22px 28px;
+    box-shadow: 0 12px 0 rgba(136, 84, 192, 0.25), 0 18px 30px rgba(0,0,0,0.15);
+    border: 3px solid #fff;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .teacher-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #8854C0;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .promo-heading {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #00897B;
+    background: #E0F2F1;
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+    border: 2px dashed #00C9A7;
+  }
+
+  .main-title {
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: #2d3436;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    text-shadow: 2px 2px 0 #FDCB6E;
+  }
+
+  .reminder-box {
+    background: linear-gradient(135deg, #FFF9C4 0%, #FFE082 100%);
+    border: 3px solid #FFB300;
+    border-radius: 18px;
+    padding: 16px 20px;
+    text-align: left;
+    box-shadow: 0 6px 0 #FFA000;
+    color: #4E342E;
+    font-weight: 700;
+    line-height: 1.55;
+  }
+
+  .reminder-title {
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: #D84315;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  /* Live Score Bar */
+  .sticky-bar {
+    position: sticky;
+    top: 10px;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-radius: 50px;
+    padding: 10px 22px;
+    margin-bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 6px 0 rgba(0, 201, 167, 0.35), 0 10px 20px rgba(0,0,0,0.12);
+    border: 2px solid #00C9A7;
+    font-weight: 800;
+  }
+
+  .badge-stat {
+    background: #8854C0;
+    color: #fff;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+  }
+
+  /* Section & Question Cards */
+  .section-banner {
+    background: linear-gradient(90deg, #8854C0, #a55eea);
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 18px;
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin: 26px 0 16px;
+    box-shadow: 0 6px 0 #5f27cd;
+    border: 2px solid #fff;
+  }
+
+  .passage-box {
+    background: #fff;
+    border-radius: 20px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    border: 3px solid #74b9ff;
+    box-shadow: 0 8px 0 rgba(116, 185, 255, 0.4);
+    line-height: 1.75;
+    font-size: 1.05rem;
+  }
+
+  .q-card {
+    background: var(--card-bg);
+    border-radius: 22px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.08), 0 12px 24px rgba(0,0,0,0.08);
+    border: 3px solid #fff;
+    transition: transform 0.2s ease;
+  }
+
+  .q-header {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    line-height: 1.5;
+    color: #2d3436;
+  }
+
+  .q-num {
+    display: inline-block;
+    background: #00C9A7;
+    color: #fff;
+    padding: 2px 12px;
+    border-radius: 12px;
+    margin-right: 8px;
+    box-shadow: 0 3px 0 #009688;
+  }
+
+  .phonetic-u {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    color: #FF4757;
+    font-weight: 900;
+  }
+
+  /* Custom CSS Visuals for Q29 & Q30 */
+  .visual-box {
+    display: flex;
+    justify-content: center;
+    margin: 14px 0 18px;
+  }
+
+  .notice-woods {
+    background: #f5f6fa;
+    border: 5px solid #2f3640;
+    border-radius: 14px;
+    padding: 18px 26px;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 0 8px 0 #7f8fa6;
+    position: relative;
+  }
+
+  .notice-woods-header {
+    background: #27ae60;
+    color: #fff;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: inline-block;
+  }
+
+  .notice-woods-text {
+    font-weight: 900;
+    font-size: 1.15rem;
+    color: #1e272e;
+    line-height: 1.4;
+  }
+
+  .sign-construction {
+    width: 170px;
+    height: 170px;
+    background: #ff9f1a;
+    border: 6px solid #1e272e;
+    transform: rotate(45deg);
+    margin: 35px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+  }
+
+  .sign-construction-inner {
+    transform: rotate(-45deg);
+    text-align: center;
+    color: #1e272e;
+    font-weight: 900;
+  }
+
+  /* Options Grid */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .opt-btn {
+    background: #fff;
+    border: 3px solid #dfe6e9;
+    border-radius: 18px;
+    padding: 14px 18px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #2d3436;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #b2bec3;
+    transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    transform: scale(1.03) translateY(-2px);
+    border-color: #8854C0;
+    box-shadow: 0 8px 0 #8854C0;
+    background: #f8f5ff;
+  }
+
+  .opt-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #8854C0;
+  }
+
+  .opt-letter {
+    background: #FDCB6E;
+    color: #2d3436;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .opt-btn.correct {
+    background: var(--correct) !important;
+    border-color: var(--correct-dark) !important;
+    box-shadow: 0 6px 0 var(--correct-dark) !important;
+    color: #fff !important;
+  }
+
+  .opt-btn.correct .opt-letter {
+    background: #fff;
+    color: var(--correct-dark);
+  }
+
+  .opt-btn.wrong {
+    background: var(--wrong) !important;
+    border-color: var(--wrong-dark) !important;
+    box-shadow: 0 6px 0 var(--wrong-dark) !important;
+    color: #fff !important;
+    animation: shake 0.45s ease-in-out;
+  }
+
+  .opt-btn.wrong .opt-letter {
+    background: #fff;
+    color: var(--wrong-dark);
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
+
+  /* Explanation Box */
+  .exp-box {
+    display: none;
+    margin-top: 18px;
+    background: #F3E5F5;
+    border: 3px solid #AB47BC;
+    border-radius: 18px;
+    padding: 18px 20px;
+    line-height: 1.65;
+    font-size: 0.98rem;
+    animation: fadeIn 0.35s ease;
+  }
+
+  .exp-box.show {
+    display: block;
+  }
+
+  .exp-title {
+    font-weight: 900;
+    color: #6A1B9A;
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Submit Button */
+  .submit-wrap {
+    text-align: center;
+    margin-top: 32px;
+  }
+
+  .submit-btn {
+    background: linear-gradient(135deg, #00D26A 0%, #00C9A7 100%);
+    color: #fff;
+    border: 4px solid #fff;
+    border-radius: 24px;
+    padding: 18px 46px;
+    font-family: inherit;
+    font-size: 1.35rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 10px 0 #00897B, 0 15px 25px rgba(0,0,0,0.2);
+    transition: all 0.15s ease;
+  }
+
+  .submit-btn:hover {
+    transform: scale(1.05);
+  }
+
+  .submit-btn:active {
+    transform: translateY(5px);
+    box-shadow: 0 4px 0 #00897B;
+  }
+
+  /* Result Modal & Card */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(5px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+  }
+
+  .modal-overlay.show {
+    display: flex;
+  }
+
+  .modal-card {
+    background: #fff;
+    border-radius: 28px;
+    max-width: 680px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    border: 5px solid #FDCB6E;
+    box-shadow: 0 14px 0 #8854C0, 0 20px 40px rgba(0,0,0,0.3);
+    text-align: center;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .score-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8854C0, #00C9A7);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    border: 5px solid #FDCB6E;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+  }
+
+  .score-big {
+    font-size: 2.3rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .eval-section {
+    text-align: left;
+    background: #F8F9FA;
+    border-radius: 18px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    border: 2px solid #dfe6e9;
+    line-height: 1.6;
+  }
+
+  .eval-item {
+    margin-bottom: 10px;
+  }
+
+  .eval-item strong {
+    color: #8854C0;
+  }
+
+  /* Confetti Canvas */
+  #confetti-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 200;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Floating SVG Fun Pattern Layer -->
+<div class="floating-bg" aria-hidden="true">
+  <!-- Star -->
+  <svg class="float-item" style="top: 8%; left: 5%; width: 55px; animation-delay: 0s;" viewBox="0 0 64 64">
+    <polygon points="32,4 40,22 60,24 45,38 49,58 32,48 15,58 19,38 4,24 24,22" fill="#FFEAA7" stroke="#FDCB6E" stroke-width="3"/>
+  </svg>
+  <!-- Cute Cat -->
+  <svg class="float-item" style="top: 18%; right: 6%; width: 65px; animation-delay: 1.5s;" viewBox="0 0 64 64">
+    <circle cx="32" cy="36" r="20" fill="#ffffff" stroke="#8854C0" stroke-width="3"/>
+    <polygon points="14,24 18,8 28,19" fill="#ffffff" stroke="#8854C0" stroke-width="3"/>
+    <polygon points="50,24 46,8 36,19" fill="#ffffff" stroke="#8854C0" stroke-width="3"/>
+    <circle cx="25" cy="34" r="3" fill="#2d3436"/>
+    <circle cx="39" cy="34" r="3" fill="#2d3436"/>
+    <polygon points="30,40 34,40 32,43" fill="#ff7675"/>
+  </svg>
+  <!-- Cloud -->
+  <svg class="float-item" style="top: 48%; left: 3%; width: 75px; animation-delay: 2.5s;" viewBox="0 0 64 64">
+    <path d="M18,46 H48 A12,12 0 0,0 48,22 A16,16 0 0,0 18,26 A10,10 0 0,0 18,46 Z" fill="#ffffff" opacity="0.9"/>
+  </svg>
+  <!-- Flower -->
+  <svg class="float-item" style="top: 68%; right: 4%; width: 60px; animation-delay: 1s;" viewBox="0 0 64 64">
+    <circle cx="32" cy="16" r="10" fill="#ff7675"/>
+    <circle cx="48" cy="32" r="10" fill="#ff7675"/>
+    <circle cx="32" cy="48" r="10" fill="#ff7675"/>
+    <circle cx="16" cy="32" r="10" fill="#ff7675"/>
+    <circle cx="32" cy="32" r="10" fill="#ffeaa7"/>
+  </svg>
+  <!-- Strawberry / Fruit -->
+  <svg class="float-item" style="top: 82%; left: 7%; width: 55px; animation-delay: 3.2s;" viewBox="0 0 64 64">
+    <path d="M32,56 C18,46 14,30 22,20 C28,16 36,16 42,20 C50,30 46,46 32,56 Z" fill="#ff4757"/>
+    <path d="M22,20 L32,12 L42,20 L32,24 Z" fill="#00d26a"/>
+    <circle cx="28" cy="30" r="2" fill="#ffeaa7"/>
+    <circle cx="36" cy="34" r="2" fill="#ffeaa7"/>
+    <circle cx="31" cy="42" r="2" fill="#ffeaa7"/>
+  </svg>
+</div>
+
+<div class="container">
+  <!-- Header Card -->
+  <div class="header-card">
+    <h3 class="teacher-title">Giáo viên tạo: Ms Lê Hằng English</h3>
+    <div class="promo-heading">Đăng kí học tiếng anh 1-12, IELTS vui lòng liên hệ Ms Lê Hằng, zalo 0584 965 348.</div>
+    <h1 class="main-title">🎯 BÀI KIỂM TRA ĐÁNH GIÁ NĂNG LỰC ĐẦU VÀO 🎯</h1>
+    
+    <div class="reminder-box">
+      <div class="reminder-title">⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️</div>
+      <p>Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.</p>
+      <p>Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!</p>
+      <p>- Kéo tới đâu, làm tới đó!</p>
+    </div>
+  </div>
+
+  <!-- Sticky Progress Bar -->
+  <div class="sticky-bar">
+    <span>🚀 Tiến độ: <strong id="progress-text">0 / 40 câu</strong></span>
+    <span class="badge-stat">Điểm hiện tại: <span id="live-score">0.0</span> / 10</span>
+  </div>
+
+  <!-- Quiz Container -->
+  <div id="quiz-root"></div>
+
+  <!-- Submit Button -->
+  <div class="submit-wrap">
+    <button class="submit-btn" onclick="submitQuiz()">🏆 NỘP BÀI & XEM ĐÁNH GIÁ NĂNG LỰC 🏆</button>
+  </div>
+</div>
+
+<!-- Result Modal -->
+<div class="modal-overlay" id="result-modal">
+  <div class="modal-card">
+    <h2 style="color: #8854C0; font-weight: 900; margin-bottom: 12px;">🎉 KẾT QUẢ BÀI TEST ĐẦU VÀO 🎉</h2>
+    <div class="score-circle">
+      <div class="score-big" id="modal-score-10">0.0</div>
+      <div style="font-size: 0.9rem; font-weight: 700;">THANG ĐIỂM 10</div>
+    </div>
+    <p style="font-size: 1.15rem; font-weight: 800; margin-bottom: 10px;">
+      Số câu đúng: <span id="modal-correct-count" style="color: #00D26A;">0</span> / 40 câu (<span id="modal-percent">0</span>%)
+    </p>
+    <div id="modal-encouragement" style="background: #FFF9C4; border: 2px solid #FDCB6E; padding: 12px 16px; border-radius: 14px; font-weight: 800; color: #D84315; margin-bottom: 14px;"></div>
+    
+    <div class="eval-section">
+      <h3 style="text-align: center; color: #2d3436; margin-bottom: 10px;">📋 NHẬN XÉT NĂNG LỰC HỌC SINH</h3>
+      <div class="eval-item"><strong>🌟 Điểm mạnh:</strong> <span id="eval-strength"></span></div>
+      <div class="eval-item"><strong>🎯 Điểm cần cải thiện:</strong> <span id="eval-weakness"></span></div>
+      <div class="eval-item"><strong>💡 Gợi ý cải thiện:</strong> <span id="eval-advice"></span></div>
+    </div>
+
+    <div style="margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+      <button class="opt-btn" style="background: #8854C0; color: #fff; border-color: #5f27cd; box-shadow: 0 5px 0 #5f27cd;" onclick="closeModal()">👀 Xem lại bài & Giải thích</button>
+      <button class="opt-btn" style="background: #00C9A7; color: #fff; border-color: #00897B; box-shadow: 0 5px 0 #00897B;" onclick="location.reload()">🔄 Làm lại bài mới</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ================= WEB AUDIO API SOUND EFFECTS =================
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx;
+
+function initAudio() {
+  if (!audioCtx) audioCtx = new AudioCtx();
+}
+
+function playDing() {
+  initAudio();
+  const now = audioCtx.currentTime;
+  const osc1 = audioCtx.createOscillator();
+  const osc2 = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  
+  osc1.type = 'sine';
+  osc2.type = 'triangle';
+  osc1.frequency.setValueAtTime(587.33, now); // D5
+  osc1.frequency.setValueAtTime(880, now + 0.12); // A5
+  osc2.frequency.setValueAtTime(1174.66, now + 0.12); // D6
+  
+  gain.gain.setValueAtTime(0.25, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+  
+  osc1.connect(gain);
+  osc2.connect(gain);
+  gain.connect(audioCtx.destination);
+  
+  osc1.start(now);
+  osc2.start(now + 0.12);
+  osc1.stop(now + 0.55);
+  osc2.stop(now + 0.55);
+}
+
+function playWrongSound() {
+  initAudio();
+  const now = audioCtx.currentTime;
+  // "Téo teo tèo" sad trombone / descending notes
+  const notes = [392.00, 369.99, 349.23, 311.13]; // G4 -> F#4 -> F4 -> Eb4
+  const times = [0, 0.18, 0.36, 0.54];
+  const durations = [0.16, 0.16, 0.16, 0.45];
+
+  notes.forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(freq, now + times[i]);
+    if (i === 3) {
+      osc.frequency.linearRampToValueAtTime(280, now + times[i] + 0.4);
+    }
+    gain.gain.setValueAtTime(0.15, now + times[i]);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + times[i] + durations[i]);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now + times[i]);
+    osc.stop(now + times[i] + durations[i]);
+  });
+
+  // Speech synthesis subtle "Oh no!" if supported
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance("Oh no!");
+    utter.rate = 1.1;
+    utter.pitch = 1.2;
+    utter.volume = 0.6;
+    window.speechSynthesis.speak(utter);
+  }
+}
+
+// ================= CONFETTI EFFECT =================
+const canvas = document.getElementById('confetti-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+function launchConfetti() {
+  const colors = ['#00D26A', '#FDCB6E', '#8854C0', '#FF4757', '#00C9A7', '#74b9ff'];
+  for (let i = 0; i < 65; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: canvas.height * 0.4 + (Math.random() * 100 - 50),
+      vx: (Math.random() - 0.5) * 14,
+      vy: (Math.random() - 1) * 14 - 4,
+      size: Math.random() * 8 + 5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * 360,
+      vrot: (Math.random() - 0.5) * 12,
+      life: 75
+    });
+  }
+  if (particles.length <= 65) animateConfetti();
+}
+
+function animateConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach((p, idx) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.45; // gravity
+    p.rot += p.vrot;
+    p.life--;
+
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot * Math.PI / 180);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+    ctx.restore();
+
+    if (p.life <= 0) particles.splice(idx, 1);
+  });
+  if (particles.length > 0) requestAnimationFrame(animateConfetti);
+}
+
+// ================= FULL QUESTION BANK (40 QUESTIONS - 100% PRESERVED) =================
+const quizData = [
+  // Section 1: Phonetics (1-2)
+  {
+    id: 1,
+    section: "Mark the letter A, B, C or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.",
+    skill: "Phát âm (Pronunciation)",
+    text: "Question 1.",
+    options: [
+      { html: "m<span class='phonetic-u'>a</span>n", plain: "man", isCorrect: true },
+      { html: "p<span class='phonetic-u'>a</span>lm", plain: "palm", isCorrect: false },
+      { html: "p<span class='phonetic-u'>a</span>ss", plain: "pass", isCorrect: false },
+      { html: "sh<span class='phonetic-u'>a</span>rp", plain: "sharp", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Phân tích cách phát âm từng đáp án:</strong></p>
+      <ul>
+        <li><strong>man</strong> /mæn/ (n): người đàn ông → Âm gạch chân phát âm là <strong>/æ/</strong>.</li>
+        <li><strong>palm</strong> /pɑːm/ (n): lòng bàn tay, cây cọ → Âm gạch chân phát âm là <strong>/ɑː/</strong>.</li>
+        <li><strong>pass</strong> /pɑːs/ (v): đi qua, vượt qua → Âm gạch chân phát âm là <strong>/ɑː/</strong>.</li>
+        <li><strong>sharp</strong> /ʃɑːp/ (adj): sắc, nhọn → Âm gạch chân phát âm là <strong>/ɑː/</strong>.</li>
+      </ul>
+      <p><strong>2. Kết luận:</strong> Chọn <strong>man</strong> vì âm gạch chân phát âm là <strong>/æ/</strong>, trong khi 3 từ còn lại đều phát âm là <strong>/ɑː/</strong>.</p>
+    `
+  },
+  {
+    id: 2,
+    skill: "Phát âm đuôi -ed (Pronunciation)",
+    text: "Question 2.",
+    options: [
+      { html: "play<span class='phonetic-u'>ed</span>", plain: "played", isCorrect: true },
+      { html: "watch<span class='phonetic-u'>ed</span>", plain: "watched", isCorrect: false },
+      { html: "look<span class='phonetic-u'>ed</span>", plain: "looked", isCorrect: false },
+      { html: "miss<span class='phonetic-u'>ed</span>", plain: "missed", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Quy tắc phát âm đuôi -ed & Phân tích 4 từ:</strong></p>
+      <ul>
+        <li><strong>played</strong> /pleɪd/ (v): đã chơi → Kết thúc bằng nguyên âm đôi /eɪ/ (âm hữu thanh) nên đuôi <em>-ed</em> phát âm là <strong>/d/</strong>.</li>
+        <li><strong>watched</strong> /wɒtʃt/ (v): đã xem → Kết thúc bằng âm vô thanh /tʃ/ nên đuôi <em>-ed</em> phát âm là <strong>/t/</strong>.</li>
+        <li><strong>looked</strong> /lʊkt/ (v): đã nhìn → Kết thúc bằng âm vô thanh /k/ nên đuôi <em>-ed</em> phát âm là <strong>/t/</strong>.</li>
+        <li><strong>missed</strong> /mɪst/ (v): đã bỏ lỡ / nhớ → Kết thúc bằng âm vô thanh /s/ nên đuôi <em>-ed</em> phát âm là <strong>/t/</strong>.</li>
+      </ul>
+      <p><strong>2. Kết luận:</strong> Chọn <strong>played</strong> phát âm đuôi <em>-ed</em> là <strong>/d/</strong>, khác với 3 từ còn lại phát âm là <strong>/t/</strong>.</p>
+    `
+  },
+  // Section 2: Stress (3-4)
+  {
+    id: 3,
+    section: "Mark the letter A, B, C or D on your answer sheet to indicate the word that differs from the other three in the position of primary stress in each of the following questions.",
+    skill: "Trọng âm (Primary Stress)",
+    text: "Question 3.",
+    options: [
+      { html: "custom", plain: "custom", isCorrect: false },
+      { html: "hunting", plain: "hunting", isCorrect: false },
+      { html: "feature", plain: "feature", isCorrect: false },
+      { html: "overlook", plain: "overlook", isCorrect: true }
+    ],
+    explanation: `
+      <p><strong>1. Phân tích trọng âm & nghĩa 4 từ:</strong></p>
+      <ul>
+        <li><strong>custom</strong> /ˈkʌstəm/ (n): phong tục, tập quán → Trọng âm rơi vào <strong>âm tiết thứ 1</strong> (danh từ 2 âm tiết).</li>
+        <li><strong>hunting</strong> /ˈhʌntɪŋ/ (n): việc săn bắn → Trọng âm rơi vào <strong>âm tiết thứ 1</strong> (từ gốc <em>hunt</em> nhấn âm 1, hậu tố <em>-ing</em> không làm đổi trọng âm).</li>
+        <li><strong>feature</strong> /ˈfiːtʃə(r)/ (n): nét đặc trưng → Trọng âm rơi vào <strong>âm tiết thứ 1</strong> (danh từ 2 âm tiết).</li>
+        <li><strong>overlook</strong> /ˌəʊvəˈlʊk/ (v): nhìn ra, bỏ qua → Trọng âm rơi vào <strong>âm tiết thứ 3</strong> (động từ có tiền tố <em>over-</em> thường nhấn vào âm tiết gốc phía sau).</li>
+      </ul>
+      <p><strong>2. Kết luận:</strong> Chọn <strong>overlook</strong> nhấn âm 3, các từ còn lại nhấn âm 1.</p>
+    `
+  },
+  {
+    id: 4,
+    skill: "Trọng âm (Primary Stress)",
+    text: "Question 4.",
+    options: [
+      { html: "costume", plain: "costume", isCorrect: false },
+      { html: "mention", plain: "mention", isCorrect: false },
+      { html: "follow", plain: "follow", isCorrect: false },
+      { html: "accept", plain: "accept", isCorrect: true }
+    ],
+    explanation: `
+      <p><strong>1. Phân tích trọng âm & nghĩa 4 từ:</strong></p>
+      <ul>
+        <li><strong>costume</strong> /ˈkɒstjuːm/ (n): trang phục → Trọng âm rơi vào <strong>âm tiết thứ 1</strong>.</li>
+        <li><strong>mention</strong> /ˈmenʃn/ (v): đề cập → Trọng âm rơi vào <strong>âm tiết thứ 1</strong> (âm thứ 2 chứa /ə/ yếu).</li>
+        <li><strong>follow</strong> /ˈfɒləʊ/ (v): đi theo, tuân theo → Trọng âm rơi vào <strong>âm tiết thứ 1</strong> (âm thứ 2 chứa /əʊ/ không nhận trọng âm).</li>
+        <li><strong>accept</strong> /əkˈsept/ (v): chấp nhận → Trọng âm rơi vào <strong>âm tiết thứ 2</strong> (động từ 2 âm tiết, âm đầu chứa nguyên âm yếu /ə/).</li>
+      </ul>
+      <p><strong>2. Kết luận:</strong> Chọn <strong>accept</strong> nhấn âm 2, các từ còn lại nhấn âm 1.</p>
+    `
+  },
+  // Section 3: Grammar & Vocabulary (5-12)
+  {
+    id: 5,
+    section: "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.",
+    skill: "Lượng từ (Quantifiers)",
+    text: "Question 5. Vietnam is a country with ______ ethnic groups.",
+    options: [
+      { html: "an", plain: "an", isCorrect: false },
+      { html: "a little", plain: "a little", isCorrect: false },
+      { html: "many", plain: "many", isCorrect: true },
+      { html: "much", plain: "much", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu hỏi:</strong> "Việt Nam là một đất nước có nhiều dân tộc."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>an</strong> (mạo từ): một (dùng trước danh từ đếm được số ít bắt đầu bằng nguyên âm).</li>
+        <li><strong>a little</strong> (lượng từ): một ít (chỉ đi với danh từ KHÔNG đếm được).</li>
+        <li><strong>many</strong> (lượng từ): nhiều (đi với danh từ đếm được số nhiều).</li>
+        <li><strong>much</strong> (lượng từ): nhiều (chỉ đi với danh từ KHÔNG đếm được).</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "many"?</strong> Danh từ phía sau là <em>ethnic groups</em> (các dân tộc) ở dạng <strong>danh từ đếm được số nhiều</strong> → dùng <strong>many</strong>. Loại <em>an</em> (số ít), <em>a little</em> và <em>much</em> (không đếm được).</p>
+    `
+  },
+  {
+    id: 6,
+    skill: "Từ vựng (Vocabulary)",
+    text: "Question 6. There's a ______ in our family that we have a party on New Year's Eve.",
+    options: [
+      { html: "legend", plain: "legend", isCorrect: false },
+      { html: "custom", plain: "custom", isCorrect: false },
+      { html: "belief", plain: "belief", isCorrect: false },
+      { html: "tradition", plain: "tradition", isCorrect: true }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu hỏi:</strong> "Có một truyền thống trong gia đình chúng tôi là tổ chức tiệc vào đêm Giao thừa."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>legend</strong> (n): truyền thuyết, huyền thoại.</li>
+        <li><strong>custom</strong> (n): phong tục, tập quán chung của xã hội/cộng đồng.</li>
+        <li><strong>belief</strong> (n): niềm tin, tín ngưỡng.</li>
+        <li><strong>tradition</strong> (n): truyền thống (thói quen, nghi thức được truyền từ thế hệ này sang thế hệ khác trong một gia đình hoặc cộng đồng).</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "tradition"?</strong> Cụm từ cố định <strong>"There's a tradition in our family that..."</strong> (Có một truyền thống trong gia đình chúng tôi là...). Các từ <em>legend, custom, belief</em> không phù hợp sắc thái truyền thống gia đình qua các thế hệ.</p>
+    `
+  },
+  {
+    id: 7,
+    skill: "Từ để hỏi (Wh-questions)",
+    text: "Question 7. ______ do the cattle provide the Tay? - Milk, meat and clothing.",
+    options: [
+      { html: "Why", plain: "Why", isCorrect: false },
+      { html: "What", plain: "What", isCorrect: true },
+      { html: "When", plain: "When", isCorrect: false },
+      { html: "Where", plain: "Where", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu hỏi:</strong> "Gia súc cung cấp cái gì cho người Tày? - Sữa, thịt và quần áo."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>Why</strong>: Tại sao (hỏi lý do).</li>
+        <li><strong>What</strong>: Cái gì (hỏi sự vật, thông tin).</li>
+        <li><strong>When</strong>: Khi nào (hỏi thời gian).</li>
+        <li><strong>Where</strong>: Ở đâu (hỏi địa điểm).</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "What"?</strong> Câu trả lời là <em>"Milk, meat and clothing"</em> (Sữa, thịt và quần áo - chỉ các sự vật/sản phẩm) nên từ để hỏi phải là <strong>What</strong>.</p>
+    `
+  },
+  {
+    id: 8,
+    skill: "So sánh hơn với trạng từ (Comparative Adverbs)",
+    text: "Question 8. Mai dances ______ than Hoa does",
+    options: [
+      { html: "beautifuler", plain: "beautifuler", isCorrect: false },
+      { html: "more beautifully", plain: "more beautifully", isCorrect: true },
+      { html: "more beautiful", plain: "more beautiful", isCorrect: false },
+      { html: "beautiful", plain: "beautiful", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu hỏi:</strong> "Mai nhảy đẹp hơn Hoa."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>beautifuler</strong>: Sai ngữ pháp (tính từ dài không thêm đuôi <em>-er</em>).</li>
+        <li><strong>more beautifully</strong> (adv - dạng so sánh hơn): đẹp hơn, một cách uyển chuyển hơn.</li>
+        <li><strong>more beautiful</strong> (adj - dạng so sánh hơn): đẹp hơn (dùng bổ nghĩa cho danh từ hoặc sau động từ nối <em>be</em>).</li>
+        <li><strong>beautiful</strong> (adj): đẹp (chưa chia so sánh hơn).</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "more beautifully"?</strong> Động từ thường <em>dances</em> (nhảy) cần một <strong>trạng từ</strong> bổ nghĩa (<em>beautifully</em>), kết hợp với <em>than</em> tạo thành cấu trúc so sánh hơn của trạng từ dài: <strong>more + adv + than</strong>.</p>
+    `
+  },
+  {
+    id: 9,
+    skill: "Giao tiếp xã hội (Social Communication)",
+    text: "Question 9. Tom: “What a beautiful kite you have, Mai! – Mai: “______”",
+    options: [
+      { html: "Thank you, Tom.", plain: "Thank you, Tom.", isCorrect: true },
+      { html: "I’m so sorry, Tom.", plain: "I’m so sorry, Tom.", isCorrect: false },
+      { html: "I’m fine, Tom.", plain: "I’m fine, Tom.", isCorrect: false },
+      { html: "No, thanks.", plain: "No, thanks.", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu hỏi:</strong> "Tom: Cậu có chiếc diều đẹp quá, Mai ơi! – Mai: Cảm ơn cậu nhé, Tom."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>Thank you, Tom.</strong>: Cảm ơn cậu, Tom. (Đáp lại lời khen một cách lịch sự).</li>
+        <li><strong>I’m so sorry, Tom.</strong>: Tớ rất xin lỗi, Tom. (Dùng khi mắc lỗi).</li>
+        <li><strong>I’m fine, Tom.</strong>: Tớ khỏe, Tom. (Dùng để trả lời câu hỏi thăm sức khỏe <em>How are you?</em>).</li>
+        <li><strong>No, thanks.</strong>: Không, cảm ơn. (Dùng để từ chối lời mời/đề nghị).</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "Thank you, Tom."?</strong> Khi nhận được lời khen ngợi (<em>What a beautiful kite...</em>), cách đáp lại chuẩn nhất trong tiếng Anh là cảm ơn người khen.</p>
+    `
+  },
+  {
+    id: 10,
+    skill: "Liên từ (Conjunctions)",
+    text: "Question 10. David wants to become a singer; ______, he can’t sing or play any instruments.",
+    options: [
+      { html: "therefore", plain: "therefore", isCorrect: false },
+      { html: "however", plain: "however", isCorrect: true },
+      { html: "because", plain: "because", isCorrect: false },
+      { html: "although", plain: "although", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu hỏi:</strong> "David muốn trở thành ca sĩ; tuy nhiên, anh ấy không thể hát hay chơi bất kỳ nhạc cụ nào."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>therefore</strong>: do đó, vì vậy (chỉ kết quả, đứng sau dấu chấm phẩy và trước dấu phẩy).</li>
+        <li><strong>however</strong>: tuy nhiên (chỉ sự tương phản, đứng sau dấu chấm/chấm phẩy và trước dấu phẩy).</li>
+        <li><strong>because</strong>: bởi vì (liên từ chỉ nguyên nhân, không đứng giữa dấu <code>;</code> và dấu <code>,</code>).</li>
+        <li><strong>although</strong>: mặc dù (liên từ chỉ nhượng bộ, không đứng giữa dấu <code>;</code> và dấu <code>,</code>).</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "however"?</strong> Hai vế câu mang nghĩa đối lập nhau (muốn làm ca sĩ >< không biết hát) và có dấu chấm phẩy <code>;</code> phía trước, dấu phẩy <code>,</code> phía sau → chọn trạng từ liên kết <strong>however</strong>.</p>
+    `
+  },
+  {
+    id: 11,
+    skill: "Danh động từ (Gerunds - Prefer...to...)",
+    text: "Question 11. Jane prefers ______ music to listening to it.",
+    options: [
+      { html: "playing", plain: "playing", isCorrect: true },
+      { html: "play", plain: "play", isCorrect: false },
+      { html: "to play", plain: "to play", isCorrect: false },
+      { html: "played", plain: "played", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu hỏi:</strong> "Jane thích chơi nhạc hơn là nghe nhạc."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>playing</strong> (V-ing): việc chơi (nhạc).</li>
+        <li><strong>play</strong> (V-nguyên thể): chơi.</li>
+        <li><strong>to play</strong> (to V): để chơi.</li>
+        <li><strong>played</strong> (V-ed): đã chơi.</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "playing"?</strong> Cấu trúc so sánh sở thích: <strong>prefer + V-ing + to + V-ing</strong> (thích làm gì hơn làm gì). Phía sau có <em>to listening</em> nên phía trước phải là <strong>playing</strong> để đảm bảo cấu trúc song song.</p>
+    `
+  },
+  {
+    id: 12,
+    skill: "Mệnh đề trạng ngữ chỉ thời gian (Time Clauses)",
+    text: "Question 12. Let me know as soon as Louise ______ here tomorrow",
+    options: [
+      { html: "is getting", plain: "is getting", isCorrect: false },
+      { html: "will get", plain: "will get", isCorrect: false },
+      { html: "got", plain: "got", isCorrect: false },
+      { html: "gets", plain: "gets", isCorrect: true }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu hỏi:</strong> "Hãy báo cho tôi biết ngay khi Louise đến đây vào ngày mai."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>is getting</strong>: thì hiện tại tiếp diễn.</li>
+        <li><strong>will get</strong>: thì tương lai đơn (không dùng thì tương lai sau liên từ thời gian <em>as soon as</em>).</li>
+        <li><strong>got</strong>: thì quá khứ đơn (sai vì có <em>tomorrow</em>).</li>
+        <li><strong>gets</strong>: thì hiện tại đơn chia với chủ ngữ số ít <em>Louise</em>.</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "gets"?</strong> Trong mệnh đề trạng ngữ chỉ thời gian bắt đầu bằng <strong>as soon as / when / until...</strong> diễn tả hành động ở tương lai (<em>tomorrow</em>), ta dùng <strong>thì hiện tại đơn</strong> thay cho thì tương lai đơn. Chủ ngữ <em>Louise</em> số ít nên động từ chia là <strong>gets</strong>.</p>
+    `
+  },
+  // Section 4: Cloze Announcement (13-16)
+  {
+    id: 13,
+    section: "Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each numbered blank from 13 to 16.",
+    passage: `<strong>ANNOUNCEMENT: ANNUAL CULTURAL FESTIVAL</strong><br>
+    Welcome to our school’s annual <strong>(13) ______</strong> festival! This special <strong>(14) ______</strong> will take place in the school yard <strong>(15) ______</strong> 8:00 AM this Saturday. Come and enjoy traditional dances, folk games, and delicious food from all over Vietnam. Don't miss <strong>(16) ______</strong> chance to win exciting prizes!`,
+    skill: "Từ loại (Word Formation)",
+    text: "Question 13. (Điền vào chỗ trống số 13)",
+    options: [
+      { html: "cultural", plain: "cultural", isCorrect: true },
+      { html: "culture", plain: "culture", isCorrect: false },
+      { html: "cultures", plain: "cultures", isCorrect: false },
+      { html: "culturally", plain: "culturally", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu chứa chỗ trống:</strong> "Chào mừng đến với lễ hội văn hóa thường niên của trường chúng ta!"</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>cultural</strong> (adj): thuộc về văn hóa.</li>
+        <li><strong>culture</strong> (n): nền văn hóa.</li>
+        <li><strong>cultures</strong> (n - số nhiều): các nền văn hóa.</li>
+        <li><strong>culturally</strong> (adv): về mặt văn hóa.</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "cultural"?</strong> Trước danh từ <em>festival</em> (lễ hội) cần một <strong>tính từ</strong> để bổ nghĩa → <em>cultural festival</em> (lễ hội văn hóa).</p>
+    `
+  },
+  {
+    id: 14,
+    skill: "Từ vựng (Vocabulary)",
+    text: "Question 14. (Điền vào chỗ trống số 14)",
+    options: [
+      { html: "moment", plain: "moment", isCorrect: false },
+      { html: "time", plain: "time", isCorrect: false },
+      { html: "event", plain: "event", isCorrect: true },
+      { html: "minute", plain: "minute", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu chứa chỗ trống:</strong> "Sự kiện đặc biệt này sẽ diễn ra tại sân trường..."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>moment</strong> (n): khoảnh khắc.</li>
+        <li><strong>time</strong> (n): thời gian.</li>
+        <li><strong>event</strong> (n): sự kiện.</li>
+        <li><strong>minute</strong> (n): phút.</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "event"?</strong> Từ <em>This special ______</em> thay thế cho <em>cultural festival</em> (lễ hội văn hóa) ở câu trước, nên danh từ phù hợp nhất về nghĩa là <strong>event</strong> (sự kiện).</p>
+    `
+  },
+  {
+    id: 15,
+    skill: "Giới từ chỉ thời gian (Prepositions of Time)",
+    text: "Question 15. (Điền vào chỗ trống số 15)",
+    options: [
+      { html: "by", plain: "by", isCorrect: false },
+      { html: "in", plain: "in", isCorrect: false },
+      { html: "at", plain: "at", isCorrect: true },
+      { html: "off", plain: "off", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu chứa chỗ trống:</strong> "...sẽ diễn ra tại sân trường vào lúc 8:00 sáng thứ Bảy này."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>by</strong>: trước (một mốc thời gian).</li>
+        <li><strong>in</strong>: dùng cho tháng, năm, mùa, buổi trong ngày.</li>
+        <li><strong>at</strong>: dùng trước giờ giấc cụ thể (at 8:00 AM).</li>
+        <li><strong>off</strong>: tắt, rời khỏi.</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "at"?</strong> Quy tắc giới từ chỉ thời gian: luôn dùng <strong>at</strong> trước giờ cụ thể (<em>at 8:00 AM</em>).</p>
+    `
+  },
+  {
+    id: 16,
+    skill: "Mạo từ (Articles)",
+    text: "Question 16. (Điền vào chỗ trống số 16)",
+    options: [
+      { html: "an", plain: "an", isCorrect: false },
+      { html: "a", plain: "a", isCorrect: false },
+      { html: "the", plain: "the", isCorrect: true },
+      { html: "no article", plain: "no article", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu chứa chỗ trống:</strong> "Đừng bỏ lỡ cơ hội giành được những giải thưởng hấp dẫn!"</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>an</strong>: dùng trước danh từ đếm được số ít chưa xác định bắt đầu bằng nguyên âm.</li>
+        <li><strong>a</strong>: dùng trước danh từ đếm được số ít chưa xác định bắt đầu bằng phụ âm.</li>
+        <li><strong>the</strong>: mạo từ xác định (dùng khi danh từ đã được xác định rõ bởi cụm từ theo sau).</li>
+        <li><strong>no article</strong>: không dùng mạo từ.</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "the"?</strong> Danh từ <em>chance</em> (cơ hội) đã được xác định cụ thể bởi cụm động từ phía sau <em>"to win exciting prizes"</em> (cơ hội để giành giải thưởng hấp dẫn) → dùng mạo từ xác định <strong>the</strong> (cụm quen thuộc: <em>miss the chance to V</em>).</p>
+    `
+  },
+  // Section 5: Sentence Ordering & Ending (17-18)
+  {
+    id: 17,
+    section: "Mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 17 to 18.",
+    skill: "Sắp xếp đoạn văn (Sentence Ordering)",
+    text: `Question 17. Put the sentences (a-c) in the correct order, then fill in the blank to make a logical text.<br>
+    <em>I wanted to improve my lifestyle, so I made some changes to my daily routine. It was a tough start, but the benefits have been worth it. ...............</em><br>
+    a. At first, waking up early and exercising felt exhausting, and I wanted to give up.<br>
+    b. Over time, I began to enjoy the feeling of accomplishment and energy it gave me.<br>
+    c. Now, I feel healthier and more productive than ever.`,
+    options: [
+      { html: "a-b-c", plain: "a-b-c", isCorrect: true },
+      { html: "a - c - b", plain: "a - c - b", isCorrect: false },
+      { html: "c - b - a", plain: "c - b - a", isCorrect: false },
+      { html: "b - c - a", plain: "b - c - a", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch nghĩa câu mở đầu và 3 câu (a, b, c):</strong></p>
+      <ul>
+        <li><strong>Câu dẫn:</strong> "Tôi muốn cải thiện lối sống của mình, vì vậy tôi đã thay đổi một vài thói quen hằng ngày. Đó là một khởi đầu khó khăn, nhưng những lợi ích mang lại rất xứng đáng."</li>
+        <li><strong>a.</strong> "Ban đầu (At first), việc dậy sớm và tập thể dục khiến tôi kiệt sức và muốn bỏ cuộc."</li>
+        <li><strong>b.</strong> "Theo thời gian (Over time), tôi bắt đầu tận hưởng cảm giác đạt được thành tựu và nguồn năng lượng mà nó mang lại."</li>
+        <li><strong>c.</strong> "Bây giờ (Now), tôi cảm thấy khỏe mạnh và làm việc năng suất hơn bao giờ hết."</li>
+      </ul>
+      <p><strong>2. Tại sao chọn "a-b-c"?</strong> Mạch thời gian tiến triển cực kỳ logic: <strong>At first</strong> (Ban đầu - câu a) → <strong>Over time</strong> (Theo thời gian - câu b) → <strong>Now</strong> (Hiện tại - câu c). Các thứ tự còn lại đều đảo lộn mốc thời gian.</p>
+    `
+  },
+  {
+    id: 18,
+    skill: "Câu kết đoạn văn (Paragraph Concluding Sentence)",
+    text: "Question 18. Choose the sentence that most appropriately ends the text (in Question 17).",
+    options: [
+      { html: "This experience showed me that consistency is the key to success.", plain: "This experience showed me that consistency is the key to success.", isCorrect: true },
+      { html: "I eventually decided it wasn’t worth the effort and went back to my old routine.", plain: "I eventually decided it wasn’t worth the effort and went back to my old routine.", isCorrect: false },
+      { html: "It taught me that drastic changes are better than small adjustments.", plain: "It taught me that drastic changes are better than small adjustments.", isCorrect: false },
+      { html: "These changes inspired me to share my journey with others.", plain: "These changes inspired me to share my journey with others.", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch nghĩa 4 lựa chọn kết đoạn:</strong></p>
+      <ul>
+        <li><strong>1 (Đúng):</strong> "Trải nghiệm này cho tôi thấy rằng sự kiên trì chính là chìa khóa dẫn đến thành công."</li>
+        <li><strong>2 (Sai):</strong> "Cuối cùng tôi quyết định nó không đáng công sức và quay lại thói quen cũ." (Mâu thuẫn với câu <em>Now, I feel healthier...</em>).</li>
+        <li><strong>3 (Sai):</strong> "Nó dạy tôi rằng những thay đổi quyết liệt tốt hơn những điều chỉnh nhỏ." (Bài chỉ nói về <em>some changes to my daily routine</em> - vài thay đổi nhỏ hằng ngày).</li>
+        <li><strong>4 (Sai):</strong> "Những thay đổi này truyền cảm hứng để tôi chia sẻ hành trình với người khác." (Ý mới không được đề cập trước đó).</li>
+      </ul>
+      <p><strong>2. Tại sao chọn đáp án 1?</strong> Đoạn văn kể quá trình từ lúc muốn bỏ cuộc (<em>At first</em>) đến lúc kiên trì vượt qua và khỏe mạnh hơn (<em>Over time... Now</em>) → đúc kết bài học về <strong>sự kiên trì (consistency)</strong> là tự nhiên và sát nghĩa nhất.</p>
+    `
+  },
+  // Section 6: Cloze Text (19-24)
+  {
+    id: 19,
+    section: "Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the correct option that best fits each numbered blank from 18 to 23.",
+    passage: `There are many factors which contribute to a <strong>(19).......</strong> lifestyle. Firstly, regular physical activity is essential for maintaining good health. If you exercise <strong>(20)…..</strong>, your body will become stronger and more resistant to illness. Additionally, a balanced diet plays a vital role in overall health. Eating nutritious foods, <strong>(21)…...</strong> variety of fruits, vegetables, and proteins can boost your immune system and improve energy levels. Another key factor is mental health. Taking time to relax and engage in activities that bring joy helps <strong>(22) ..........</strong> stress and improve emotional well-being. Finally, getting enough sleep is crucial <strong>(23)……</strong> recovery and maintaining productivity during the day. Research shows that adults should aim for about 7 to 9 hours of sleep each night. Leading a healthy lifestyle can help you live a <strong>(24).......</strong>, happier life.`,
+    skill: "Từ loại (Word Formation)",
+    text: "Question 19. (Điền vào chỗ trống số 19)",
+    options: [
+      { html: "healthy", plain: "healthy", isCorrect: true },
+      { html: "unhealthy", plain: "unhealthy", isCorrect: false },
+      { html: "health", plain: "health", isCorrect: false },
+      { html: "healthily", plain: "healthily", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu chứa chỗ trống:</strong> "Có nhiều yếu tố góp phần tạo nên một lối sống lành mạnh."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>healthy</strong> (adj): khỏe mạnh, lành mạnh.</li>
+        <li><strong>unhealthy</strong> (adj): không lành mạnh, có hại cho sức khỏe (ngược nghĩa).</li>
+        <li><strong>health</strong> (n): sức khỏe.</li>
+        <li><strong>healthily</strong> (adv): một cách lành mạnh.</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "healthy"?</strong> Đứng giữa mạo từ <em>a</em> và danh từ <em>lifestyle</em> (lối sống) cần một <strong>tính từ</strong> mang nghĩa tích cực → <em>a healthy lifestyle</em> (lối sống lành mạnh).</p>
+    `
+  },
+  {
+    id: 20,
+    skill: "Trạng từ (Adverbs)",
+    text: "Question 20. (Điền vào chỗ trống số 20)",
+    options: [
+      { html: "regular", plain: "regular", isCorrect: false },
+      { html: "regularly", plain: "regularly", isCorrect: true },
+      { html: "irregular", plain: "irregular", isCorrect: false },
+      { html: "irregularly", plain: "irregularly", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu chứa chỗ trống:</strong> "Nếu bạn tập thể dục đều đặn, cơ thể bạn sẽ trở nên khỏe hơn..."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>regular</strong> (adj): đều đặn, thường xuyên.</li>
+        <li><strong>regularly</strong> (adv): một cách đều đặn, thường xuyên.</li>
+        <li><strong>irregular</strong> (adj): không đều đặn.</li>
+        <li><strong>irregularly</strong> (adv): một cách thất thường, không đều.</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "regularly"?</strong> Động từ thường <em>exercise</em> (tập thể dục) cần một <strong>trạng từ</strong> bổ nghĩa phía sau và phải mang nghĩa tích cực → <strong>regularly</strong>.</p>
+    `
+  },
+  {
+    id: 21,
+    skill: "Cụm từ cố định (Collocation - a variety of)",
+    text: "Question 21. (Điền vào chỗ trống số 21)",
+    options: [
+      { html: "an", plain: "an", isCorrect: false },
+      { html: "the", plain: "the", isCorrect: false },
+      { html: "a", plain: "a", isCorrect: true },
+      { html: "no article", plain: "no article", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu chứa chỗ trống:</strong> "Ăn thực phẩm giàu dinh dưỡng, đa dạng các loại trái cây, rau củ và chất đạm..."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>an</strong>: dùng trước âm nguyên âm (<em>variety</em> bắt đầu bằng phụ âm /v/ nên loại).</li>
+        <li><strong>the</strong>: mạo từ xác định.</li>
+        <li><strong>a</strong>: tạo thành cụm lượng từ cố định <strong>a variety of + N(số nhiều)</strong>.</li>
+        <li><strong>no article</strong>: không dùng mạo từ (sai cấu trúc).</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "a"?</strong> Cụm từ cố định <strong>a variety of</strong> có nghĩa là "đa dạng, nhiều loại khác nhau".</p>
+    `
+  },
+  {
+    id: 22,
+    skill: "Cấu trúc động từ (help + V / to V)",
+    text: "Question 22. (Điền vào chỗ trống số 22)",
+    options: [
+      { html: "to relieving", plain: "to relieving", isCorrect: false },
+      { html: "relieving", plain: "relieving", isCorrect: false },
+      { html: "to relieve", plain: "to relieve", isCorrect: true },
+      { html: "relieved", plain: "relieved", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu chứa chỗ trống:</strong> "Dành thời gian thư giãn và tham gia các hoạt động mang lại niềm vui giúp giảm căng thẳng..."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>to relieving</strong>: Sai cấu trúc (sau <em>help</em> không dùng <em>to + V-ing</em>).</li>
+        <li><strong>relieving</strong> (V-ing): Sai cấu trúc sau <em>help</em>.</li>
+        <li><strong>to relieve</strong> (to V): giúp làm dịu, giảm bớt.</li>
+        <li><strong>relieved</strong> (V-ed): đã làm giảm (sai dạng động từ).</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "to relieve"?</strong> Công thức chuẩn: <strong>help + (to) + V-nguyên thể</strong> (giúp làm gì). Trong 4 phương án chỉ có <strong>to relieve</strong> đúng cấu trúc ngữ pháp.</p>
+    `
+  },
+  {
+    id: 23,
+    skill: "Giới từ đi với tính từ (crucial for)",
+    text: "Question 23. (Điền vào chỗ trống số 23)",
+    options: [
+      { html: "about", plain: "about", isCorrect: false },
+      { html: "at", plain: "at", isCorrect: false },
+      { html: "in", plain: "in", isCorrect: false },
+      { html: "for", plain: "for", isCorrect: true }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu chứa chỗ trống:</strong> "Cuối cùng, ngủ đủ giấc rất quan trọng cho việc phục hồi và duy trì năng suất ban ngày."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>about</strong>: về (không đi với <em>crucial</em>).</li>
+        <li><strong>at</strong>: tại (không đi với <em>crucial</em>).</li>
+        <li><strong>in</strong>: trong (không đi với <em>crucial</em>).</li>
+        <li><strong>for</strong>: cho, đối với → <strong>be crucial for something</strong> (rất quan trọng đối với cái gì).</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "for"?</strong> Cấu trúc giới từ cố định: <strong>crucial for/to + N/V-ing</strong> (thiết yếu, cực kỳ quan trọng cho việc gì).</p>
+    `
+  },
+  {
+    id: 24,
+    skill: "Tính từ so sánh hơn (Comparative Adjectives)",
+    text: "Question 24. (Điền vào chỗ trống số 24)",
+    options: [
+      { html: "shorter", plain: "shorter", isCorrect: false },
+      { html: "longer", plain: "longer", isCorrect: true },
+      { html: "taller", plain: "taller", isCorrect: false },
+      { html: "larger", plain: "larger", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu chứa chỗ trống:</strong> "Duy trì lối sống lành mạnh có thể giúp bạn sống một cuộc đời dài hơn, hạnh phúc hơn."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>shorter</strong> (adj): ngắn hơn (trái ngược lợi ích của sống lành mạnh).</li>
+        <li><strong>longer</strong> (adj): dài hơn, lâu hơn → <em>live a longer life</em> (sống thọ hơn).</li>
+        <li><strong>taller</strong> (adj): cao hơn (dùng cho chiều cao).</li>
+        <li><strong>larger</strong> (adj): rộng hơn, lớn hơn (dùng cho kích thước).</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "longer"?</strong> Cụm từ <strong>live a longer, happier life</strong> (sống một cuộc đời trường thọ và hạnh phúc hơn) hoàn toàn phù hợp với ngữ cảnh sức khỏe.</p>
+    `
+  },
+  // Section 7: Closest Meaning (25-26)
+  {
+    id: 25,
+    section: "Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the sentence that is closest in meaning to the original sentence in each of the following questions.",
+    skill: "Viết lại câu đồng nghĩa (use + O + to V)",
+    text: "Question 25. Vietnamese decorate their houses with plants and trees.",
+    options: [
+      { html: "Vietnamese using plants and trees to decorate their houses.", plain: "Vietnamese using plants and trees to decorate their houses.", isCorrect: false },
+      { html: "Vietnamese use plants and trees to decorated their houses.", plain: "Vietnamese use plants and trees to decorated their houses.", isCorrect: false },
+      { html: "Vietnamese use plants and trees to decorate their houses.", plain: "Vietnamese use plants and trees to decorate their houses.", isCorrect: true },
+      { html: "Vietnamese use plants and trees to decorating their houses.", plain: "Vietnamese use plants and trees to decorating their houses.", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu gốc:</strong> "Người Việt Nam trang trí nhà cửa của họ bằng cây cối và hoa lá."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>Đáp án 1 (Sai):</strong> Thiếu động từ chia thì (<em>using</em> là V-ing đứng một mình).</li>
+        <li><strong>Đáp án 2 (Sai):</strong> Sau <em>to</em> phải là V-nguyên thể, không dùng <em>to decorated</em>.</li>
+        <li><strong>Đáp án 3 (Đúng):</strong> "Người Việt Nam sử dụng cây cối và hoa lá để trang trí nhà cửa." Đúng cấu trúc <strong>use + sth + to + V-nguyên thể</strong>.</li>
+        <li><strong>Đáp án 4 (Sai):</strong> Sau <em>to</em> chỉ mục đích không dùng V-ing (<em>to decorating</em>).</li>
+      </ul>
+      <p><strong>3. Kết luận:</strong> Cấu trúc <strong>decorate sth with sth = use sth to decorate sth</strong> (sử dụng cái gì để trang trí cái gì).</p>
+    `
+  },
+  {
+    id: 26,
+    skill: "Viết lại câu đồng nghĩa (be fond of = like)",
+    text: "Question 26. Mono is fond of admiring the flowers in my garden.",
+    options: [
+      { html: "Mono like admiring the flowers in my garden.", plain: "Mono like admiring the flowers in my garden.", isCorrect: false },
+      { html: "Mono likes to admiring the flowers in my garden.", plain: "Mono likes to admiring the flowers in my garden.", isCorrect: false },
+      { html: "Mono likes admiring the flowers on my garden.", plain: "Mono likes admiring the flowers on my garden.", isCorrect: false },
+      { html: "Mono likes admiring the flowers in my garden.", plain: "Mono likes admiring the flowers in my garden.", isCorrect: true }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu gốc:</strong> "Mono rất thích ngắm hoa trong khu vườn của tôi."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>Đáp án 1 (Sai):</strong> Chủ ngữ <em>Mono</em> ngôi thứ 3 số ít nhưng động từ <em>like</em> không thêm <em>-s</em>.</li>
+        <li><strong>Đáp án 2 (Sai):</strong> Sai ngữ pháp <em>to admiring</em> (sau <em>like</em> dùng <em>V-ing</em> hoặc <em>to V</em>, không ghép cả hai).</li>
+        <li><strong>Đáp án 3 (Sai):</strong> Sai giới từ <em>on my garden</em> (phải là <em>in my garden</em>).</li>
+        <li><strong>Đáp án 4 (Đúng):</strong> "Mono thích ngắm hoa trong khu vườn của tôi." Đúng cả chia động từ (<em>likes</em>), dạng động từ (<em>admiring</em>) và giới từ (<em>in</em>).</li>
+      </ul>
+      <p><strong>3. Kết luận:</strong> <strong>be fond of + V-ing = like + V-ing</strong> (thích làm gì).</p>
+    `
+  },
+  // Section 8: Sentence Building from Cues (27-28)
+  {
+    id: 27,
+    section: "Read the following announcement and mark the letter A, B, C or D on your answer sheet to indicate the sentence that is made from the given cues in each of the following questions.",
+    skill: "Dựng câu từ từ gợi ý (Sentence Building)",
+    text: "Question 27. Ann/want/lose/weight/she/go/the gym/regularly/.",
+    options: [
+      { html: "Ann want to lose weight, so she goes to the gym regularly.", plain: "Ann want to lose weight, so she goes to the gym regularly.", isCorrect: false },
+      { html: "Ann wants losing weight, so she goes to the gym regularly.", plain: "Ann wants losing weight, so she goes to the gym regularly.", isCorrect: false },
+      { html: "Ann wants to lose weight, so she goes to the gym regularly.", plain: "Ann wants to lose weight, so she goes to the gym regularly.", isCorrect: true },
+      { html: "Ann wants to lose weight, so she go to the gym regularly.", plain: "Ann wants to lose weight, so she go to the gym regularly.", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu hoàn chỉnh:</strong> "Ann muốn giảm cân, vì vậy cô ấy đi tập gym thường xuyên."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>Đáp án 1 (Sai):</strong> Chủ ngữ <em>Ann</em> số ít nhưng động từ <em>want</em> chưa chia <em>wants</em>.</li>
+        <li><strong>Đáp án 2 (Sai):</strong> Sai cấu trúc <em>wants losing</em> (phải là <strong>want + to V</strong>).</li>
+        <li><strong>Đáp án 3 (Đúng):</strong> Chủ ngữ <em>Ann</em> chia <em>wants</em>, theo sau là <em>to lose</em>, nối hai vế nguyên nhân - kết quả bằng <em>, so</em>, chủ ngữ <em>she</em> chia <em>goes to the gym</em>.</li>
+        <li><strong>Đáp án 4 (Sai):</strong> Chủ ngữ <em>she</em> số ít nhưng động từ <em>go</em> chưa chia <em>goes</em>.</li>
+      </ul>
+      <p><strong>3. Kết luận:</strong> Áp dụng đúng cấu trúc <strong>want + to V</strong>, thì hiện tại đơn cho thói quen (<em>regularly</em>) và liên từ <strong>so</strong> (vì vậy).</p>
+    `
+  },
+  {
+    id: 28,
+    skill: "Dựng câu từ từ gợi ý (spend time + V-ing)",
+    text: "Question 28. I/spend/two hours/ do /my homework/.",
+    options: [
+      { html: "I spent two hours to doing my homework.", plain: "I spent two hours to doing my homework.", isCorrect: false },
+      { html: "I spend two hours to do my homework.", plain: "I spend two hours to do my homework.", isCorrect: false },
+      { html: "I spends two hours doing my homework", plain: "I spends two hours doing my homework", isCorrect: false },
+      { html: "I spend two hours doing my homework.", plain: "I spend two hours doing my homework.", isCorrect: true }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu hoàn chỉnh:</strong> "Tôi dành hai tiếng đồng hồ để làm bài tập về nhà."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>Đáp án 1 (Sai):</strong> Thừa <em>to</em> trước <em>doing</em> (<em>to doing</em> sai ngữ pháp).</li>
+        <li><strong>Đáp án 2 (Sai):</strong> Sau <em>spend + thời gian</em> dùng <strong>V-ing</strong>, không dùng <em>to V</em> (<em>to do</em>).</li>
+        <li><strong>Đáp án 3 (Sai):</strong> Chủ ngữ <em>I</em> không chia thêm <em>-s</em> vào động từ (<em>I spends</em> sai).</li>
+        <li><strong>Đáp án 4 (Đúng):</strong> Đúng công thức <strong>spend + thời gian + V-ing</strong> và chia động từ chuẩn với ngôi <em>I</em>.</li>
+      </ul>
+      <p><strong>3. Kết luận:</strong> Ghi nhớ công thức vàng: <strong>S + spend(s) + time/money + V-ing</strong> (dành thời gian/tiền bạc làm gì).</p>
+    `
+  },
+  // Section 9: Signs & Notices (29-30)
+  {
+    id: 29,
+    section: "Read the following sign or notice and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions.",
+    skill: "Đọc hiểu biển báo/thông báo (Notices)",
+    text: "Question 29. What does the notice say?",
+    visualHtml: `
+      <div class="visual-box">
+        <div class="notice-woods">
+          <div class="notice-woods-header">🌲 FOREST NOTICE 🌲</div>
+          <div class="notice-woods-text">PLEASE TAKE ALL YOUR RUBBISH HOME WITH YOU.<br>DO NOT LEAVE LITTER IN THE WOODS.</div>
+        </div>
+      </div>
+    `,
+    options: [
+      { html: "Take away all rubbish, including that left by others.", plain: "Take away all rubbish, including that left by others.", isCorrect: false },
+      { html: "Do not enter the woods at any time.", plain: "Do not enter the woods at any time.", isCorrect: false },
+      { html: "You cannot leave your rubbish here at all", plain: "You cannot leave your rubbish here at all", isCorrect: true },
+      { html: "Only leave rubbish in the designated bins.", plain: "Only leave rubbish in the designated bins.", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch nội dung bảng thông báo:</strong> "Vui lòng mang tất cả rác của bạn về nhà. Không xả rác trong rừng."</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>1 (Sai):</strong> "Mang đi tất cả rác, bao gồm cả rác của người khác bỏ lại." (Thông báo chỉ nhắc mang rác <em>của bạn - your rubbish</em>).</li>
+        <li><strong>2 (Sai):</strong> "Không được vào rừng bất cứ lúc nào." (Sai thông tin).</li>
+        <li><strong>3 (Đúng):</strong> "Bạn hoàn toàn không được để lại rác của mình ở đây." (Đồng nghĩa với <em>Take all your rubbish home / Do not leave litter</em>).</li>
+        <li><strong>4 (Sai):</strong> "Chỉ bỏ rác vào các thùng quy định." (Không nhắc đến thùng rác).</li>
+      </ul>
+      <p><strong>3. Kết luận:</strong> Chọn đáp án 3 vì diễn đạt chính xác quy định không được xả rác tại khu vực này.</p>
+    `
+  },
+  {
+    id: 30,
+    skill: "Đọc hiểu biển báo (Road Signs)",
+    text: "Question 30. What does the sign say?",
+    visualHtml: `
+      <div class="visual-box">
+        <div class="sign-construction">
+          <div class="sign-construction-inner">
+            <div style="font-size: 2.4rem; line-height: 1;">🚧👷</div>
+            <div style="font-size: 0.78rem; margin-top: 4px; letter-spacing: 0.5px;">MEN AT WORK</div>
+          </div>
+        </div>
+      </div>
+    `,
+    options: [
+      { html: "Under consideration", plain: "Under consideration", isCorrect: false },
+      { html: "Under construction", plain: "Under construction", isCorrect: true },
+      { html: "Under control", plain: "Under control", isCorrect: false },
+      { html: "Under condition", plain: "Under condition", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu hỏi & ý nghĩa biển báo:</strong> Biển báo hình thoi màu cam có hình người công nhân đang xúc đất/làm việc trên đường báo hiệu khu vực <strong>đang thi công / xây dựng</strong>.</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>Under consideration</strong>: Đang được xem xét, cân nhắc.</li>
+        <li><strong>Under construction</strong>: Đang thi công, đang xây dựng.</li>
+        <li><strong>Under control</strong>: Trong tầm kiểm soát.</li>
+        <li><strong>Under condition</strong>: Với điều kiện (cụm chuẩn thường là <em>on condition that</em>).</li>
+      </ul>
+      <p><strong>3. Tại sao chọn "Under construction"?</strong> Biển báo giao thông cảnh báo công trường đang thi công tiếng Anh là <strong>Under construction</strong>.</p>
+    `
+  },
+  // Section 10: Reading Comprehension (31-36)
+  {
+    id: 31,
+    section: "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the correct answer to each of the following questions from 31 to 36.",
+    passage: `In many countries, customs and traditions play a key role in shaping the identity of a nation. For example, in Japan, tea ceremonies have been an important tradition for centuries. The tea ceremony is a highly ritualized practice, where participants prepare and drink matcha (powdered green tea) in a calm and respectful environment. It is not just about drinking tea but also about appreciating the beauty of the moment, the company of others, and the art of serving. In India, the festival of Diwali is one of the most important celebrations, marked by lighting oil lamps, offering prayers, and exchanging gifts. This festival signifies the triumph of light over darkness and good over evil. Similarly, in Mexico, the Day of the Dead is a time for families to come together to honor their ancestors by creating altars, preparing special foods, and celebrating the lives of those who have passed away. These traditions, passed down through generations, help to preserve cultural heritage and foster a sense of community.`,
+    skill: "Đọc hiểu - Ý chính (Main Idea)",
+    text: "Question 31. The passage is mainly about ..............",
+    options: [
+      { html: "important festivals around the world", plain: "important festivals around the world", isCorrect: false },
+      { html: "how traditions shape national identity", plain: "how traditions shape national identity", isCorrect: true },
+      { html: "the role of food in customs and traditions", plain: "the role of food in customs and traditions", isCorrect: false },
+      { html: "differences in customs and traditions across countries", plain: "differences in customs and traditions across countries", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu hỏi & 4 đáp án:</strong> "Đoạn văn chủ yếu nói về..."</p>
+      <ul>
+        <li><strong>important festivals around the world</strong>: các lễ hội quan trọng trên thế giới (chưa đủ vì trà đạo Nhật Bản không phải lễ hội).</li>
+        <li><strong>how traditions shape national identity</strong>: cách các truyền thống định hình bản sắc dân tộc.</li>
+        <li><strong>the role of food in customs and traditions</strong>: vai trò của ẩm thực trong phong tục truyền thống (quá hẹp).</li>
+        <li><strong>differences in customs and traditions across countries</strong>: sự khác biệt giữa các phong tục ở các nước (bài không tập trung so sánh sự khác biệt).</li>
+      </ul>
+      <p><strong>2. Tại sao chọn "how traditions shape national identity"?</strong> Ngay câu chủ đề đầu đoạn đã nêu rõ: <em>"In many countries, customs and traditions play a key role in shaping the identity of a nation"</em>, sau đó đưa ra 3 ví dụ (Nhật Bản, Ấn Độ, Mexico) để chứng minh.</p>
+    `
+  },
+  {
+    id: 32,
+    skill: "Đọc hiểu - Thông tin chi tiết (Detail)",
+    text: "Question 32. The Japanese tea ceremony .............",
+    options: [
+      { html: "is a casual practice for enjoying tea with friends", plain: "is a casual practice for enjoying tea with friends", isCorrect: false },
+      { html: "is a symbol of Japan’s long-standing cultural heritage", plain: "is a symbol of Japan’s long-standing cultural heritage", isCorrect: true },
+      { html: "involves drinking regular tea with family members", plain: "involves drinking regular tea with family members", isCorrect: false },
+      { html: "is celebrated during the Diwali festival", plain: "is celebrated during the Diwali festival", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu hỏi & 4 đáp án:</strong> "Trà đạo Nhật Bản..."</p>
+      <ul>
+        <li><strong>is a casual practice...</strong>: là hoạt động bình dân/thoải mái để thưởng trà với bạn bè (Sai vì bài viết nói <em>highly ritualized practice</em> - nghi thức trang trọng).</li>
+        <li><strong>is a symbol of Japan’s long-standing cultural heritage</strong>: là biểu tượng di sản văn hóa lâu đời của Nhật Bản.</li>
+        <li><strong>involves drinking regular tea...</strong>: uống trà thông thường với gia đình (Sai vì bài dùng <em>matcha - powdered green tea</em>).</li>
+        <li><strong>is celebrated during the Diwali festival</strong>: được tổ chức trong lễ hội Diwali (Sai vì Diwali ở Ấn Độ).</li>
+      </ul>
+      <p><strong>2. Dẫn chứng trong bài:</strong> Câu 2 nói trà đạo Nhật Bản là <em>"an important tradition for centuries"</em> (truyền thống quan trọng suốt nhiều thế kỷ) và câu cuối khẳng định các truyền thống này <em>"preserve cultural heritage"</em> (bảo tồn di sản văn hóa).</p>
+    `
+  },
+  {
+    id: 33,
+    skill: "Đọc hiểu - Thông tin chi tiết (Detail)",
+    text: "Question 33. What does the Diwali festival signify?",
+    options: [
+      { html: "The triumph of darkness over light", plain: "The triumph of darkness over light", isCorrect: false },
+      { html: "A time for families to honor ancestors", plain: "A time for families to honor ancestors", isCorrect: false },
+      { html: "The victory of good over evil", plain: "The victory of good over evil", isCorrect: true },
+      { html: "The importance of religious prayers", plain: "The importance of religious prayers", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu hỏi & 4 đáp án:</strong> "Lễ hội Diwali tượng trưng cho điều gì?"</p>
+      <ul>
+        <li><strong>The triumph of darkness over light</strong>: Chiến thắng của bóng tối trước ánh sáng (bị đảo ngược ý).</li>
+        <li><strong>A time for families to honor ancestors</strong>: Thời gian gia đình tưởng nhớ tổ tiên (đây là lễ <em>Day of the Dead</em> ở Mexico).</li>
+        <li><strong>The victory of good over evil</strong>: Chiến thắng của cái thiện trước cái ác.</li>
+        <li><strong>The importance of religious prayers</strong>: Tầm quan trọng của những lời cầu nguyện tôn giáo.</li>
+      </ul>
+      <p><strong>2. Dẫn chứng trong bài:</strong> Câu <em>"This festival signifies the triumph of light over darkness and good over evil."</em> Từ <strong>triumph</strong> đồng nghĩa với <strong>victory</strong> (chiến thắng).</p>
+    `
+  },
+  {
+    id: 34,
+    skill: "Đọc hiểu - Thông tin chi tiết (Detail)",
+    text: "Question 34. What is one common purpose of the customs and traditions mentioned in the passage?",
+    options: [
+      { html: "To promote international trade", plain: "To promote international trade", isCorrect: false },
+      { html: "To preserve cultural heritage and foster community", plain: "To preserve cultural heritage and foster community", isCorrect: true },
+      { html: "To modernize ancient practices", plain: "To modernize ancient practices", isCorrect: false },
+      { html: "To encourage global tourism", plain: "To encourage global tourism", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu hỏi & 4 đáp án:</strong> "Một mục đích chung của các phong tục và truyền thống được đề cập trong đoạn văn là gì?"</p>
+      <ul>
+        <li><strong>To promote international trade</strong>: Thúc đẩy thương mại quốc tế.</li>
+        <li><strong>To preserve cultural heritage and foster community</strong>: Bảo tồn di sản văn hóa và gắn kết cộng đồng.</li>
+        <li><strong>To modernize ancient practices</strong>: Hiện đại hóa các tập tục cổ xưa.</li>
+        <li><strong>To encourage global tourism</strong>: Khuyến khích du lịch toàn cầu.</li>
+      </ul>
+      <p><strong>2. Dẫn chứng trong bài:</strong> Câu cuối cùng của đoạn văn viết nguyên văn: <em>"These traditions, passed down through generations, help to <strong>preserve cultural heritage and foster a sense of community</strong>."</em></p>
+    `
+  },
+  {
+    id: 35,
+    skill: "Từ trái nghĩa (Antonyms in Context)",
+    text: "Question 35. What is the OPPOSITE of \"calm\" as used in the passage?",
+    options: [
+      { html: "Peaceful", plain: "Peaceful", isCorrect: false },
+      { html: "Quiet", plain: "Quiet", isCorrect: false },
+      { html: "Chaotic", plain: "Chaotic", isCorrect: true },
+      { html: "Relaxed", plain: "Relaxed", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu hỏi:</strong> "Từ TRÁI NGHĨA với từ 'calm' (yên tĩnh, thanh bình) được dùng trong đoạn văn là từ nào?"</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>Peaceful</strong> (adj): yên bình (đồng nghĩa với <em>calm</em>).</li>
+        <li><strong>Quiet</strong> (adj): yên tĩnh (đồng nghĩa với <em>calm</em>).</li>
+        <li><strong>Chaotic</strong> (adj): hỗn loạn, ồn ào, mất trật tự (trái nghĩa hoàn toàn với <em>calm</em>).</li>
+        <li><strong>Relaxed</strong> (adj): thư giãn, thoải mái (gần nghĩa với <em>calm</em>).</li>
+      </ul>
+      <p><strong>3. Kết luận:</strong> Trong cụm <em>"a calm and respectful environment"</em> (một không gian yên tĩnh và trang nghiêm), từ trái nghĩa với <strong>calm</strong> là <strong>Chaotic</strong>.</p>
+    `
+  },
+  {
+    id: 36,
+    skill: "Từ đồng nghĩa (Synonyms in Context)",
+    text: "Question 36. What is the CLOSEST meaning of “ritualized” as used in the passage?",
+    options: [
+      { html: "Random", plain: "Random", isCorrect: false },
+      { html: "Formal and structured", plain: "Formal and structured", isCorrect: true },
+      { html: "Casual and relaxed", plain: "Casual and relaxed", isCorrect: false },
+      { html: "Spontaneous", plain: "Spontaneous", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu hỏi:</strong> "Từ GẦN NGHĨA nhất với từ 'ritualized' (mang tính nghi thức chặt chẽ) trong đoạn văn là gì?"</p>
+      <p><strong>2. Phân tích 4 đáp án:</strong></p>
+      <ul>
+        <li><strong>Random</strong> (adj): ngẫu nhiên, tùy tiện.</li>
+        <li><strong>Formal and structured</strong> (adj): trang trọng và có trình tự/khuôn phép rõ ràng.</li>
+        <li><strong>Casual and relaxed</strong> (adj): bình thường và thoải mái.</li>
+        <li><strong>Spontaneous</strong> (adj): tự phát, ngẫu hứng.</li>
+      </ul>
+      <p><strong>3. Kết luận:</strong> <em>Ritualized</em> (gốc từ <em>ritual</em> - nghi lễ) miêu tả trà đạo Nhật Bản tuân theo các bước trang nghiêm và bài bản → đồng nghĩa với <strong>Formal and structured</strong>.</p>
+    `
+  },
+  // Section 11: Gap-fill Phrases (37-40)
+  {
+    id: 37,
+    section: "Four phrases/sentences have been removed from the text below. For each question, mark the letter A, B, C or D on your answer sheet to indicate the correct option that fits each numbered blanks from 37 to 40 the most.",
+    passage: `<strong>A.</strong> colorful clothing, and lively festivals<br>
+    <strong>B.</strong> plays a key role<br>
+    <strong>C.</strong> remote mountainous regions<br>
+    <strong>D.</strong> incredible cultural diversity<br><br>
+    Vietnam is a country of <strong>(37) ______</strong>, with 54 recognized ethnic groups. Each group has its own language, traditions, and customs that contribute to the nation’s vibrant cultural tapestry. The largest ethnic group, the Kinh, primarily resides in urban and lowland areas and <strong>(38) ______</strong> in shaping the country’s modern identity.<br>
+    In contrast, many minority groups, such as the H’mong, Tay, and Thai, live in <strong>(39) ______</strong>. These communities maintain their unique traditions, including intricate handicrafts, <strong>(40) ______</strong>. For example, the H’mong are renowned for their embroidery, while the Thai are famous for their Xoe dances, performed to celebrate important occasions.`,
+    skill: "Điền cụm từ vào đoạn văn (Phrase Insertion)",
+    text: "Question 37. (Điền vào chỗ trống số 37)",
+    options: [
+      { html: "colorful clothing, and lively festivals", plain: "colorful clothing, and lively festivals", isCorrect: false },
+      { html: "plays a key role", plain: "plays a key role", isCorrect: false },
+      { html: "remote mountainous regions", plain: "remote mountainous regions", isCorrect: false },
+      { html: "incredible cultural diversity", plain: "incredible cultural diversity", isCorrect: true }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu chứa chỗ trống:</strong> "Việt Nam là một đất nước có sự đa dạng văn hóa đáng kinh ngạc, với 54 dân tộc được công nhận."</p>
+      <p><strong>2. Phân tích 4 lựa chọn:</strong></p>
+      <ul>
+        <li><strong>colorful clothing, and lively festivals</strong>: trang phục sặc sỡ và các lễ hội sôi động (không khớp về logic với vế "with 54 recognized ethnic groups").</li>
+        <li><strong>plays a key role</strong>: đóng vai trò then chốt (là cụm động từ, không đứng sau giới từ <em>of</em>).</li>
+        <li><strong>remote mountainous regions</strong>: các vùng núi xa xôi hẻo lánh.</li>
+        <li><strong>incredible cultural diversity</strong>: sự đa dạng văn hóa đáng kinh ngạc (cụm danh từ đứng sau <em>a country of...</em> và giải thích cho việc có 54 dân tộc).</li>
+      </ul>
+      <p><strong>3. Kết luận:</strong> Sau giới từ <em>of</em> cần cụm danh từ chỉ đặc điểm nổi bật của Việt Nam với 54 dân tộc → chọn <strong>incredible cultural diversity</strong>.</p>
+    `
+  },
+  {
+    id: 38,
+    skill: "Điền cụm từ vào đoạn văn (Phrase Insertion)",
+    text: "Question 38. (Điền vào chỗ trống số 38)",
+    options: [
+      { html: "colorful clothing, and lively festivals", plain: "colorful clothing, and lively festivals", isCorrect: false },
+      { html: "plays a key role", plain: "plays a key role", isCorrect: true },
+      { html: "remote mountainous regions", plain: "remote mountainous regions", isCorrect: false },
+      { html: "incredible cultural diversity", plain: "incredible cultural diversity", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu chứa chỗ trống:</strong> "Dân tộc đông nhất là người Kinh, chủ yếu sinh sống ở vùng đô thị và đồng bằng và đóng vai trò then chốt trong việc định hình bản sắc hiện đại của đất nước."</p>
+      <p><strong>2. Phân tích 4 lựa chọn:</strong></p>
+      <ul>
+        <li><strong>plays a key role</strong> (cụm động từ chia số ít): đóng vai trò chủ chốt → đi với giới từ <em>in + V-ing</em> (<em>plays a key role in shaping...</em>).</li>
+        <li>3 phương án còn lại đều là cụm danh từ, không nối được với liên từ <em>and</em> sau động từ <em>resides</em>.</li>
+      </ul>
+      <p><strong>3. Kết luận:</strong> Chủ ngữ số ít <em>The largest ethnic group, the Kinh</em> có hai động từ song song là <em>resides</em> và <strong>plays a key role</strong>.</p>
+    `
+  },
+  {
+    id: 39,
+    skill: "Điền cụm từ vào đoạn văn (Phrase Insertion)",
+    text: "Question 39. (Điền vào chỗ trống số 39)",
+    options: [
+      { html: "colorful clothing, and lively festivals", plain: "colorful clothing, and lively festivals", isCorrect: false },
+      { html: "plays a key role", plain: "plays a key role", isCorrect: false },
+      { html: "remote mountainous regions", plain: "remote mountainous regions", isCorrect: true },
+      { html: "incredible cultural diversity", plain: "incredible cultural diversity", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu chứa chỗ trống:</strong> "Ngược lại, nhiều dân tộc thiểu số như H'Mông, Tày và Thái sinh sống ở các vùng núi xa xôi."</p>
+      <p><strong>2. Phân tích 4 lựa chọn:</strong></p>
+      <ul>
+        <li><strong>remote mountainous regions</strong>: các vùng núi xa xôi (đứng sau <em>live in</em>, đối lập trực tiếp với <em>urban and lowland areas</em> - vùng đô thị và đồng bằng ở câu trước).</li>
+        <li>Các phương án còn lại không chỉ địa điểm sinh sống.</li>
+      </ul>
+      <p><strong>3. Kết luận:</strong> Cụm từ <em>In contrast</em> (Ngược lại) báo hiệu sự đối lập về địa bàn cư trú: người Kinh ở đồng bằng/đô thị ↔ các dân tộc thiểu số ở <strong>remote mountainous regions</strong>.</p>
+    `
+  },
+  {
+    id: 40,
+    skill: "Điền cụm từ vào đoạn văn (Phrase Insertion)",
+    text: "Question 40. (Điền vào chỗ trống số 40)",
+    options: [
+      { html: "colorful clothing, and lively festivals", plain: "colorful clothing, and lively festivals", isCorrect: true },
+      { html: "plays a key role", plain: "plays a key role", isCorrect: false },
+      { html: "remote mountainous regions", plain: "remote mountainous regions", isCorrect: false },
+      { html: "incredible cultural diversity", plain: "incredible cultural diversity", isCorrect: false }
+    ],
+    explanation: `
+      <p><strong>1. Dịch câu chứa chỗ trống:</strong> "Những cộng đồng này duy trì các truyền thống độc đáo của họ, bao gồm đồ thủ công tinh xảo, trang phục sặc sỡ và các lễ hội sôi động."</p>
+      <p><strong>2. Phân tích 4 lựa chọn:</strong></p>
+      <ul>
+        <li><strong>colorful clothing, and lively festivals</strong>: trang phục sặc sỡ và các lễ hội sôi động (hoàn thiện phép liệt kê sau <em>including intricate handicrafts, ...</em>).</li>
+        <li>3 phương án còn lại đã dùng ở câu 37, 38, 39.</li>
+      </ul>
+      <p><strong>3. Kết luận:</strong> Câu ngay sau đó đưa ví dụ về nghề thêu trang phục của người H'Mông và múa Xòe trong lễ hội của người Thái → khớp hoàn hảo với <strong>colorful clothing, and lively festivals</strong>.</p>
+    `
+  }
+];
+
+// ================= SHUFFLE & RENDER ENGINE =================
+const letters = ['A', 'B', 'C', 'D'];
+let userAnswers = {}; // qId -> { isCorrect, skill }
+
+function shuffleArray(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function renderQuiz() {
+  const root = document.getElementById('quiz-root');
+  root.innerHTML = '';
+
+  quizData.forEach((q) => {
+    if (q.section) {
+      const secDiv = document.createElement('div');
+      secDiv.className = 'section-banner';
+      secDiv.innerHTML = q.section;
+      root.appendChild(secDiv);
+    }
+
+    if (q.passage) {
+      const passDiv = document.createElement('div');
+      passDiv.className = 'passage-box';
+      passDiv.innerHTML = q.passage;
+      root.appendChild(passDiv);
+    }
+
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = `q-card-${q.id}`;
+
+    const shuffledOptions = shuffleArray(q.options);
+
+    let optionsHtml = '<div class="options-grid">';
+    shuffledOptions.forEach((opt, idx) => {
+      const letter = letters[idx];
+      optionsHtml += `
+        <button class="opt-btn" id="btn-${q.id}-${idx}" onclick="handleSelect(${q.id}, ${idx}, ${opt.isCorrect})">
+          <span class="opt-letter">${letter}</span>
+          <span>${opt.html}</span>
+        </button>
+      `;
+    });
+    optionsHtml += '</div>';
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Câu ${q.id}</span> ${q.text}
+      </div>
+      ${q.visualHtml ? q.visualHtml : ''}
+      ${optionsHtml}
+      <div class="exp-box" id="exp-${q.id}">
+        <div class="exp-title">💡 GIẢI THÍCH SIÊU CHI TIẾT (MS LÊ HẰNG ENGLISH):</div>
+        ${q.explanation}
+      </div>
+    `;
+
+    root.appendChild(card);
+  });
+}
+
+function handleSelect(qId, optIdx, isCorrect) {
+  const card = document.getElementById(`q-card-${qId}`);
+  const buttons = card.querySelectorAll('.opt-btn');
+  
+  // Prevent re-answering
+  if (userAnswers[qId] !== undefined) return;
+
+  const qObj = quizData.find(item => item.id === qId);
+  userAnswers[qId] = { isCorrect, skill: qObj.skill };
+
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === optIdx) {
+      if (isCorrect) {
+        btn.classList.add('correct');
+      } else {
+        btn.classList.add('wrong');
+      }
+    }
+  });
+
+  // If wrong, also highlight the correct answer so student learns immediately
+  if (!isCorrect) {
+    buttons.forEach((btn) => {
+      if (btn.getAttribute('onclick').includes('true)')) {
+        btn.classList.add('correct');
+      }
+    });
+    playWrongSound();
+  } else {
+    playDing();
+    launchConfetti();
+  }
+
+  // Show explanation immediately
+  const expBox = document.getElementById(`exp-${qId}`);
+  expBox.classList.add('show');
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const answeredCount = Object.keys(userAnswers).length;
+  const correctCount = Object.values(userAnswers).filter(a => a.isCorrect).length;
+  const score10 = ((correctCount / quizData.length) * 10).toFixed(2);
+
+  document.getElementById('progress-text').textContent = `${answeredCount} / ${quizData.length} câu`;
+  document.getElementById('live-score').textContent = score10;
+}
+
+function submitQuiz() {
+  const total = quizData.length;
+  const answeredCount = Object.keys(userAnswers).length;
+
+  if (answeredCount < total) {
+    const confirmSubmit = confirm(`Con mới làm ${answeredCount}/${total} câu. Con có chắc chắn muốn nộp bài ngay bây giờ không?`);
+    if (!confirmSubmit) return;
+  }
+
+  const correctCount = Object.values(userAnswers).filter(a => a.isCorrect).length;
+  const percent = Math.round((correctCount / total) * 100);
+  const score10 = ((correctCount / total) * 10).toFixed(2);
+
+  document.getElementById('modal-score-10').textContent = score10;
+  document.getElementById('modal-correct-count').textContent = correctCount;
+  document.getElementById('modal-percent').textContent = percent;
+
+  // Encouragement message logic per prompt rules
+  let msg = "";
+  if (percent < 50) {
+    msg = "“Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!”";
+  } else if (percent <= 80) {
+    msg = "“Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!”";
+  } else {
+    msg = "“Làm tốt lắm, con cố gắng ring điểm 10 ở lần sau nha!”";
+    launchConfetti();
+  }
+  document.getElementById('modal-encouragement').textContent = msg;
+
+  // Analyze strengths & weaknesses by skill category
+  const skillStats = {};
+  quizData.forEach(q => {
+    if (!skillStats[q.skill]) skillStats[q.skill] = { total: 0, correct: 0 };
+    skillStats[q.skill].total++;
+    if (userAnswers[q.id] && userAnswers[q.id].isCorrect) {
+      skillStats[q.skill].correct++;
+    }
+  });
+
+  const strongSkills = [];
+  const weakSkills = [];
+
+  for (const [skill, stat] of Object.entries(skillStats)) {
+    const ratio = stat.correct / stat.total;
+    if (ratio >= 0.75) {
+      strongSkills.push(`${skill} (${stat.correct}/${stat.total})`);
+    } else {
+      weakSkills.push(`${skill} (${stat.correct}/${stat.total})`);
+    }
+  }
+
+  document.getElementById('eval-strength').textContent = strongSkills.length > 0
+    ? `Con nắm khá chắc kiến thức ở các mảng: ${strongSkills.join(', ')}.`
+    : "Con đã nỗ lực hoàn thành bài đánh giá đầu vào và làm quen với cấu trúc đề thi chuẩn.";
+
+  document.getElementById('eval-weakness').textContent = weakSkills.length > 0
+    ? `Con còn lúng túng và mất điểm ở các phần: ${weakSkills.join(', ')}.`
+    : "Con hầu như không có lỗ hổng kiến thức lớn, chỉ cần rà soát kỹ các lỗi nhỏ để đạt điểm tuyệt đối.";
+
+  let adviceText = "";
+  if (percent < 50) {
+    adviceText = "Con cần củng cố lại nền tảng ngữ pháp cơ bản (chia động từ, từ loại, lượng từ) và học từ vựng theo chủ đề. Hãy chép lại toàn bộ giải thích của những câu làm sai vào vở và làm lại bài test này thêm 1-2 lần nữa.";
+  } else if (percent <= 80) {
+    adviceText = "Con đã có nền tảng khá tốt! Để bứt phá lên mức 8.5 - 10 điểm, con hãy tập trung ôn sâu các dạng bài dễ mất điểm như phát âm/trọng âm, đọc hiểu suy luận và các cấu trúc viết lại câu, đồng thời ghi chép kỹ từ mới trong phần giải thích.";
+  } else {
+    adviceText = "Năng lực tiếng Anh của con rất tốt! Con hãy duy trì thói quen đọc kỹ phần giải thích để mở rộng vốn từ vựng nâng cao, tránh sai sót ở các câu bẫy ngữ pháp và thử sức với các đề nâng cao hơn cùng Ms Lê Hằng nhé!";
+  }
+  document.getElementById('eval-advice').textContent = adviceText;
+
+  document.getElementById('result-modal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('result-modal').classList.remove('show');
+}
+
+// Initialize on load
+renderQuiz();
+</script>
+</body>
+</html>
